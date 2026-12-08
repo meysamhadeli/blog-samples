@@ -1,0 +1,16 @@
+{
+  "name": "evaluating-agent-skills-with-vally-prompt-test-suite-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample Vally eval suite for a .NET Vertical Slice Architecture agent skill",
+  "scripts": {
+    "lint": "vally lint --eval-spec evals/vertical-slice-architecture/eval.yaml",
+    "eval": "vally eval --eval-spec evals/vertical-slice-architecture/eval.yaml --require-pass --junit --output-dir artifacts/vertical-slice-architecture"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "devDependencies": {
+    "@microsoft/vally-cli": "0.22.0"
+  }
+}

@@ -1,0 +1,55 @@
+name: vertical-slice-architecture
+description: Checks that the vertical-slice-architecture skill places .NET feature code in the right slice folders with the right MediatR shape.
+type: capability
+
+defaults:
+  timeout: 3m
+  executor:
+    name: opencode
+    config:
+      model: deepseek/deepseek-flash
+
+agent_environment:
+  skills:
+    - ../../skills/vertical-slice-architecture
+
+stimuli:
+  - name: create-product-slice
+    prompt: |
+      Add a feature to create a Product in our Catalog service. Use our
+      vertical slice architecture rules and write the slice files.
+    graders:
+      - type: file-exists
+        config:
+          path: Catalog/Product/Features/CreateProduct/v1/CreateProductCommand.cs
+      - type: file-exists
+        config:
+          path: Catalog/Product/Features/CreateProduct/v1/CreateProductEndpoint.cs
+      - type: file-matches
+        config:
+          path: Catalog/Product/Features/CreateProduct/v1/CreateProductCommand.cs
+          pattern: 'IRequest<[^>]+>'
+      - type: file-matches
+        config:
+          path: Catalog/Product/Features/CreateProduct/v1/CreateProductCommand.cs
+          pattern: 'class\s+CreateProductHandler'
+
+  - name: get-product-slice
+    prompt: |
+      Add a feature to get a Product by id in our Catalog service. Use our
+      vertical slice architecture rules and write the slice files.
+    graders:
+      - type: file-exists
+        config:
+          path: Catalog/Product/Features/GetProduct/v1/GetProductQuery.cs
+      - type: file-exists
+        config:
+          path: Catalog/Product/Features/GetProduct/v1/GetProductEndpoint.cs
+      - type: file-matches
+        config:
+          path: Catalog/Product/Features/GetProduct/v1/GetProductQuery.cs
+          pattern: 'IRequest<[^>]+>'
+      - type: file-matches
+        config:
+          path: Catalog/Product/Features/GetProduct/v1/GetProductEndpoint.cs
+          pattern: 'IMediator'

@@ -1,0 +1,3 @@
+plugins:
+  executor:
+    - ./executors/opencode-executor.mjs
