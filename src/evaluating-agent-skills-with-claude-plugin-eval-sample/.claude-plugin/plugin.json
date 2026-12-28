@@ -1,0 +1,5 @@
+{
+  "name": "dotnet-vertical-slice",
+  "version": "1.0.0",
+  "description": "A skill that teaches Claude to add .NET features as vertical slices."
+}
